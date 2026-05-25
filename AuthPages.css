@@ -1,0 +1,58 @@
+import { useNavigate } from 'react-router-dom';
+import Navbar from '../components/Navbar/Navbar';
+import BottomNavBar from '../components/BottomNavBar/BottomNavBar';
+import './ProfilePage.css';
+
+const PREFS = [
+  { id: 'culture', label: 'תרבות ומוזיאונים', icon: '🏛️' },
+  { id: 'food', label: 'קולינריה', icon: '🍽️' },
+  { id: 'nature', label: 'טבע', icon: '🌿' },
+  { id: 'extreme', label: 'אדרנלין', icon: '⚡' },
+  { id: 'shopping', label: 'שופינג', icon: '🛍️' },
+  { id: 'nightlife', label: 'בילויי לילה', icon: '🎉' },
+];
+
+export default function ProfilePage() {
+  const navigate = useNavigate();
+  return (
+    <div>
+      <Navbar title="פרופיל" />
+      <div className="page-container">
+        <div className="profile-hero">
+          <div className="profile-avatar">👤</div>
+          <h2 className="profile-name">עומר לוי</h2>
+          <p className="profile-email">omer@example.com</p>
+        </div>
+
+        <div className="profile-section">
+          <h3 className="section-title">העדפות טיול</h3>
+          <div className="prefs-grid">
+            {PREFS.map((p) => (
+              <div key={p.id} className="pref-chip">
+                <span>{p.icon}</span>
+                <span>{p.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="profile-section">
+          <h3 className="section-title">הגדרות</h3>
+          <div className="settings-list">
+            {['עדכון פרטים אישיים', 'שינוי סיסמה', 'העדפות התראות', 'שפת ממשק'].map((item) => (
+              <div key={item} className="setting-row">
+                <span>{item}</span>
+                <span className="setting-arrow">›</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <button className="btn-outline logout-btn" onClick={() => navigate('/')}>
+          התנתקות
+        </button>
+      </div>
+      <BottomNavBar />
+    </div>
+  );
+}

@@ -1,0 +1,23 @@
+import './AttractionCard.css';
+
+export default function AttractionCard({ attraction, index }) {
+  return (
+    <div className="attraction-card">
+      <div className="attraction-index">{index + 1}</div>
+      <div className="attraction-body">
+        <div className="attraction-header">
+          <span className="attraction-icon">{attraction.icon}</span>
+          <div>
+            <h4 className="attraction-name">{attraction.name}</h4>
+            <p className="attraction-type">{attraction.type}</p>
+          </div>
+        </div>
+        <div className="attraction-meta">
+          <span className="attraction-time">🕐 {attraction.time}</span>
+          <span className="attraction-duration">⏱ {attraction.duration}</span>
+        </div>
+      </div>
+      <button className="attraction-edit">✏️</button>
+    </div>
+  );
+}

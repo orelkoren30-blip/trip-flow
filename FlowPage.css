@@ -1,0 +1,121 @@
+.map-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--space-2);
+  padding-bottom: calc(var(--bottom-nav-height) + var(--space-2));
+}
+
+.map-placeholder {
+  width: 100%;
+  height: 320px;
+  background: #e8f4f8;
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(52,152,219,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52,152,219,0.07) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.map-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-marker {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.marker-bubble {
+  width: 30px;
+  height: 30px;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  border: 2px solid white;
+}
+
+.marker-num {
+  color: white;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+.marker-label {
+  background: rgba(255,255,255,0.9);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.map-watermark {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--font-size-sm);
+  color: rgba(52,152,219,0.4);
+  font-weight: 500;
+}
+
+.map-legend {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-2);
+  margin-bottom: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.legend-num {
+  width: 26px;
+  height: 26px;
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.legend-emoji { font-size: 18px; }
+.legend-name { font-size: var(--font-size-sm); font-weight: 500; }
+
+.map-back {
+  width: 100%;
+  text-align: center;
+  padding: 14px;
+  display: block;
+}

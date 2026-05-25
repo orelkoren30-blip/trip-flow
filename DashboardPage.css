@@ -1,0 +1,41 @@
+import { useNavigate } from 'react-router-dom';
+import './LandingPage.css';
+
+export default function LandingPage() {
+  const navigate = useNavigate();
+  return (
+    <div className="landing">
+      <div className="landing-hero">
+        <div className="landing-blob" />
+        <div className="landing-content">
+          <div className="landing-logo">✈️</div>
+          <h1 className="landing-title">TripFlow</h1>
+          <p className="landing-subtitle">
+            תכנן את הטיול המושלם שלך —<br />
+            מסלולים יומיים חכמים, מותאמים אישית
+          </p>
+        </div>
+        <div className="landing-features">
+          {[
+            { icon: '🗺️', text: 'מסלולים מותאמים אישית' },
+            { icon: '⚡', text: 'אופטימיזציה בלחיצת כפתור' },
+            { icon: '📍', text: 'ניווט בזמן אמת' },
+          ].map((f) => (
+            <div key={f.text} className="landing-feature">
+              <span>{f.icon}</span>
+              <span>{f.text}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="landing-actions">
+        <button className="btn-primary landing-btn" onClick={() => navigate('/register')}>
+          התחל עכשיו — חינם
+        </button>
+        <button className="btn-outline landing-btn" onClick={() => navigate('/login')}>
+          כבר יש לי חשבון
+        </button>
+      </div>
+    </div>
+  );
+}
